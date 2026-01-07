@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.example.depthcameraapp-debug-34:/drawable_ic_launcher.xml.flat",
+        "source": "com.example.depthcameraapp-main-36:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.depthcameraapp-debug-34:/drawable_rounded_background.xml.flat",
+        "source": "com.example.depthcameraapp-main-36:/drawable/rounded_background.xml"
+    },
+    {
+        "merged": "com.example.depthcameraapp-debug-34:/layout_activity_main.xml.flat",
+        "source": "com.example.depthcameraapp-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.depthcameraapp-debug-34:/drawable_circle_button_background.xml.flat",
+        "source": "com.example.depthcameraapp-main-36:/drawable/circle_button_background.xml"
+    }
+]

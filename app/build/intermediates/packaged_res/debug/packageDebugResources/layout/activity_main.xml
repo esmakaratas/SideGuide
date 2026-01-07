@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".MainActivity">
+
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Kamera görüntüsü -->
+        <android.opengl.GLSurfaceView
+            android:id="@+id/surfaceView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Derinlik görselleştirmesi -->
+        <ImageView
+            android:id="@+id/depthOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:alpha="0.5"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Nesne tespit kutuları -->
+        <com.example.depthcameraapp.ui.BoundingBoxOverlay
+            android:id="@+id/boundingBoxOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Durum mesajı (ortada) -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/hello_message"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:textStyle="bold"
+            android:background="@drawable/rounded_background"
+            android:elevation="4dp" />
+
+        <!-- Dokunulan noktanın mesafesi (üstte) -->
+        <TextView
+            android:id="@+id/tapDepthText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="@string/tap_depth_placeholder"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:padding="10dp"
+            android:background="@drawable/rounded_background"
+            android:elevation="4dp"
+            android:visibility="gone" />
+
+        <!-- Tespit edilen nesne sayısı (sol üst) -->
+        <TextView
+            android:id="@+id/detectionCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="16dp"
+            android:text="@string/no_objects_detected"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:background="@drawable/rounded_background"
+            android:elevation="4dp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Alt panel - Bilgi ve kontroller -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#CC000000"
+        android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Merkez mesafe bilgisi -->
+        <TextView
+            android:id="@+id/depthText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/depth_placeholder"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:drawablePadding="8dp" />
+
+        <!-- Kontrol butonları -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Ses açma/kapama -->
+            <ImageButton
+                android:id="@+id/audioToggleButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@android:drawable/ic_lock_silent_mode_off"
+                android:contentDescription="@string/settings_audio_enabled"
+                android:scaleType="centerInside"
+                android:padding="12dp" />
+
+            <!-- Titreşim açma/kapama -->
+            <ImageButton
+                android:id="@+id/hapticToggleButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@android:drawable/ic_menu_call"
+                android:contentDescription="@string/settings_haptic_enabled"
+                android:scaleType="centerInside"
+                android:padding="12dp" />
+
+            <!-- Derinlik overlay açma/kapama -->
+            <ImageButton
+                android:id="@+id/depthOverlayToggleButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@android:drawable/ic_menu_view"
+                android:contentDescription="Derinlik görselleştirme"
+                android:scaleType="centerInside"
+                android:padding="12dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

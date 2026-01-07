@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SideGuide</string>
+    <string name="hello_message">Kamera başlatılıyor...</string>
+    
+    <!-- Permission Messages -->
+    <string name="camera_permission_denied">Kamera izni olmadan uygulama çalışamaz.</string>
+    
+    <!-- ARCore Messages -->
+    <string name="arcore_not_supported">Cihaz ARCore desteklemiyor.</string>
+    <string name="arcore_not_installed">Lütfen Google Play Services for AR uygulamasını yükleyin.</string>
+    <string name="arcore_update_required">ARCore güncellenmeli. Lütfen mağazadan güncelleyin.</string>
+    <string name="arcore_initialization_failed">ARCore başlatılamadı.</string>
+    
+    <!-- Depth Messages -->
+    <string name="depth_supported">Derinlik sensörü aktif</string>
+    <string name="depth_not_supported">Derinlik sensörü desteklenmiyor</string>
+    <string name="depth_placeholder">Mesafe ölçümü için kamerayı sabit tutun</string>
+    <string name="depth_value">Merkez: %1$.2f m</string>
+    <string name="depth_unavailable">Mesafe ölçülemedi</string>
+    <string name="tap_depth_placeholder">Bir noktaya dokunarak mesafesini ölçün</string>
+    <string name="tap_depth_value">Seçili nokta: %1$.2f m</string>
+    <string name="tap_depth_unavailable">Seçili noktada mesafe ölçülemedi</string>
+    
+    <!-- Detection Messages -->
+    <string name="detection_loading">Model yükleniyor...</string>
+    <string name="detection_ready">Nesne tespiti aktif</string>
+    <string name="detection_failed">Model yüklenemedi</string>
+    <string name="no_objects_detected">Nesne tespit edilmedi</string>
+    <string name="objects_detected">%1$d nesne tespit edildi</string>
+    
+    <!-- Object Classes (14 sınıf) -->
+    <string name="class_barricade">Barikat</string>
+    <string name="class_bicycle">Bisiklet</string>
+    <string name="class_bollard">Duba</string>
+    <string name="class_bus">Otobüs</string>
+    <string name="class_car">Araba</string>
+    <string name="class_chair">Sandalye</string>
+    <string name="class_motorcycle">Motosiklet</string>
+    <string name="class_movable_signage">Tabela</string>
+    <string name="class_parking_meter">Park sayacı</string>
+    <string name="class_person">Kişi</string>
+    <string name="class_pole">Direk</string>
+    <string name="class_traffic_light">Trafik ışığı</string>
+    <string name="class_traffic_sign">Trafik işareti</string>
+    <string name="class_tree_trunk">Ağaç</string>
+    
+    <!-- Audio Feedback -->
+    <string name="audio_warning_close">Dikkat! %1$s %2$.1f metre uzakta</string>
+    <string name="audio_warning_very_close">Tehlike! %1$s çok yakın</string>
+    <string name="audio_obstacle_ahead">Önünüzde engel var</string>
+    <string name="audio_path_clear">Yol açık</string>
+    
+    <!-- Settings -->
+    <string name="settings_audio_enabled">Sesli uyarılar açık</string>
+    <string name="settings_audio_disabled">Sesli uyarılar kapalı</string>
+    <string name="settings_haptic_enabled">Titreşim açık</string>
+    <string name="settings_haptic_disabled">Titreşim kapalı</string>
+</resources>

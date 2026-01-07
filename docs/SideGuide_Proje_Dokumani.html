@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SideGuide - Proje Dokümanı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+        .feature-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .feature-item .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .architecture-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+            pre, table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 SideGuide</h1>
+        <p class="subtitle">Görme Engelliler İçin Akıllı Navigasyon Asistanı</p>
+        
+        <h2>📋 1. Proje Özeti</h2>
+        <p>
+            <strong>SideGuide</strong>, görme engelli bireylerin çevresindeki engelleri tespit edip sesli ve titreşimli 
+            uyarılar vererek güvenli bir şekilde hareket etmelerini sağlayan bir Android uygulamasıdır.
+        </p>
+        
+        <div class="feature-box">
+            <div class="feature-item">
+                <div class="icon">🎯</div>
+                <strong>Nesne Tespiti</strong>
+                <p>YOLOv8 + TFLite</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📏</div>
+                <strong>Derinlik Ölçümü</strong>
+                <p>ARCore Depth API</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">🔊</div>
+                <strong>Sesli Uyarı</strong>
+                <p>TTS + 3D Audio</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📳</div>
+                <strong>Titreşim</strong>
+                <p>Haptic Feedback</p>
+            </div>
+        </div>
+
+        <h2>🏗️ 2. Sistem Mimarisi</h2>
+        <div class="architecture-box">
+┌─────────────────────────────────────────────────────────────┐
+│                      SideGuide App                          │
+├─────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │   ARCore    │  │   YOLOv8    │  │ Accessibility│         │
+│  │   Session   │  │   TFLite    │  │   Manager   │         │
+│  │             │  │             │  │             │         │
+│  │  • Kamera   │  │ • Inference │  │  • TTS      │         │
+│  │  • Depth    │  │ • NMS       │  │  • Haptic   │         │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘         │
+│         │                │                │                 │
+│         ▼                ▼                ▼                 │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │                  Main Activity                       │   │
+│  │    Frame İşleme → Tespit → Derinlik → Uyarı        │   │
+│  └─────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+        </div>
+
+        <h2>🛠️ 3. Kullanılan Teknolojiler</h2>
+        
+        <h3>3.1 Yapay Zeka / Makine Öğrenmesi</h3>
+        <table>
+            <tr>
+                <th>Teknoloji</th>
+                <th>Versiyon</th>
+                <th>Kullanım Amacı</th>
+            </tr>
+            <tr>
+                <td><strong>YOLOv8</strong></td>
+                <td>Nano (yolov8n)</td>
+                <td>Nesne tespiti modeli</td>
+            </tr>
+            <tr>
+                <td><strong>Ultralytics</strong></td>
+                <td>8.0+</td>
+                <td>Model eğitimi ve dışa aktarma</td>
+            </tr>
+            <tr>
+                <td><strong>TensorFlow Lite</strong></td>
+                <td>2.14.0</td>
+                <td>Android'de model çalıştırma</td>
+            </tr>
+            <tr>
+                <td><strong>TFLite GPU Delegate</strong></td>
+                <td>2.14.0</td>
+                <td>GPU hızlandırma</td>
+            </tr>
+        </table>
+
+        <h3>3.2 Android Platformu</h3>
+        <table>
+            <tr>
+                <th>Teknoloji</th>
+                <th>Versiyon</th>
+                <th>Kullanım Amacı</th>
+            </tr>
+            <tr>
+                <td><strong>Kotlin</strong></td>
+                <td>1.9.0</td>
+                <td>Ana programlama dili</td>
+            </tr>
+            <tr>
+                <td><strong>ARCore</strong></td>
+                <td>1.40.0</td>
+                <td>Artırılmış gerçeklik ve derinlik</td>
+            </tr>
+            <tr>
+                <td><strong>Android SDK</strong></td>
+                <td>Min 24, Target 34</td>
+                <td>Android API</td>
+            </tr>
+            <tr>
+                <td><strong>Coroutines</strong></td>
+                <td>1.7.3</td>
+                <td>Asenkron işlemler</td>
+            </tr>
+        </table>
+
+        <h2>📊 4. Veri Seti</h2>
+        
+        <h3>BitirmeProjesiDataset</h3>
+        <table>
+            <tr>
+                <th>Özellik</th>
+                <th>Değer</th>
+            </tr>
+            <tr>
+                <td>Toplam Görüntü</td>
+                <td>~2000+</td>
+            </tr>
+            <tr>
+                <td>Sınıf Sayısı</td>
+                <td>14</td>
+            </tr>
+            <tr>
+                <td>Format</td>
+                <td>YOLO (txt annotations)</td>
+            </tr>
+            <tr>
+                <td>Bölünme</td>
+                <td>Train / Val / Test</td>
+            </tr>
+        </table>
+
+        <h3>Tespit Edilen 14 Engel Türü:</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>İngilizce</th>
+                <th>Türkçe</th>
+            </tr>
+            <tr><td>1</td><td>barricade</td><td>Barikat</td></tr>
+            <tr><td>2</td><td>bicycle</td><td>Bisiklet</td></tr>
+            <tr><td>3</td><td>bollard</td><td>Duba</td></tr>
+            <tr><td>4</td><td>bus</td><td>Otobüs</td></tr>
+            <tr><td>5</td><td>car</td><td>Araba</td></tr>
+            <tr><td>6</td><td>chair</td><td>Sandalye</td></tr>
+            <tr><td>7</td><td>motorcycle</td><td>Motosiklet</td></tr>
+            <tr><td>8</td><td>movable_signage</td><td>Hareketli tabela</td></tr>
+            <tr><td>9</td><td>parking_meter</td><td>Park sayacı</td></tr>
+            <tr><td>10</td><td>person</td><td>Kişi</td></tr>
+            <tr><td>11</td><td>pole</td><td>Direk</td></tr>
+            <tr><td>12</td><td>traffic_light</td><td>Trafik ışığı</td></tr>
+            <tr><td>13</td><td>traffic_sign</td><td>Trafik işareti</td></tr>
+            <tr><td>14</td><td>tree_trunk</td><td>Ağaç gövdesi</td></tr>
+        </table>
+
+        <h2>🎓 5. Model Eğitimi</h2>
+        
+        <h3>5.1 Eğitim Ortamı</h3>
+        <ul>
+            <li><strong>Platform:</strong> Google Colab Pro</li>
+            <li><strong>GPU:</strong> NVIDIA T4 (16GB VRAM)</li>
+            <li><strong>Runtime:</strong> Python 3.10</li>
+        </ul>
+
+        <h3>5.2 Eğitim Kodu</h3>
+        <pre><code>from ultralytics import YOLO
+
+# Model yükle
+model = YOLO('yolov8n.pt')  # Nano model
+
+# Eğitim
+results = model.train(
+    data='BitirmeProjesiDataset/data.yaml',
+    epochs=100,
+    imgsz=640,
+    batch=16,
+    device=0,
+    patience=20,
+    optimizer='Adam',
+    lr0=0.001,
+    augment=True
+)
+
+# TFLite'a dönüştür
+model.export(format='tflite', imgsz=640, half=True)</code></pre>
+
+        <h3>5.3 Eğitim Sonuçları</h3>
+        <table>
+            <tr>
+                <th>Metrik</th>
+                <th>Değer</th>
+            </tr>
+            <tr><td>mAP50</td><td>~0.85</td></tr>
+            <tr><td>mAP50-95</td><td>~0.65</td></tr>
+            <tr><td>Precision</td><td>~0.82</td></tr>
+            <tr><td>Recall</td><td>~0.78</td></tr>
+            <tr><td>Model Boyutu</td><td>~6.5 MB (float16)</td></tr>
+            <tr><td>Inference Süresi</td><td>~400-500ms (mobil)</td></tr>
+        </table>
+
+        <h2>📱 6. Android Uygulama Yapısı</h2>
+        <pre><code>app/src/main/
+├── java/com/example/depthcameraapp/
+│   ├── MainActivity.kt           # Ana aktivite
+│   ├── ml/
+│   │   ├── YoloDetector.kt       # YOLO tespit motoru
+│   │   ├── DetectionResult.kt    # Tespit sonuç modeli
+│   │   └── RiskCalculator.kt     # Risk hesaplama
+│   ├── accessibility/
+│   │   ├── AudioFeedback.kt      # TTS yönetimi
+│   │   ├── HapticFeedback.kt     # Titreşim yönetimi
+│   │   └── SpatialAudioFeedback.kt # 3D ses
+│   ├── sensors/
+│   │   └── OrientationHelper.kt  # Sensör füzyonu
+│   └── rendering/
+│       ├── BackgroundRenderer.kt # Kamera render
+│       └── DisplayRotationHelper.kt
+├── assets/
+│   └── best_float16.tflite       # Eğitilmiş model
+└── res/
+    └── layout/activity_main.xml  # UI tasarımı</code></pre>
+
+        <h2>🔄 7. Çalışma Akışı</h2>
+        <div class="highlight info">
+            <strong>İşlem Adımları:</strong>
+            <ol>
+                <li><strong>Kamera Görüntüsü:</strong> ARCore Session → Frame → YUV_420_888</li>
+                <li><strong>Ön İşleme:</strong> YUV → RGB → Bitmap → 640x640 → Normalize (0-1)</li>
+                <li><strong>YOLO Inference:</strong> Input [1,640,640,3] → TFLite → Output [1,18,8400]</li>
+                <li><strong>Post-Processing:</strong> Confidence Filter → NMS → Final Detections</li>
+                <li><strong>Derinlik:</strong> ARCore Depth → Bounding Box Center → Mesafe (m)</li>
+                <li><strong>Kullanıcı Bildirimi:</strong> TTS + Haptic + Spatial Audio</li>
+            </ol>
+        </div>
+
+        <h2>🎯 8. Önemli Algoritmalar</h2>
+        
+        <h3>8.1 YUV → RGB Dönüşümü (BT.601)</h3>
+        <pre><code>R = Y + 1.402 × (V - 128)
+G = Y - 0.344 × (U - 128) - 0.714 × (V - 128)
+B = Y + 1.772 × (U - 128)</code></pre>
+
+        <h3>8.2 Non-Maximum Suppression (NMS)</h3>
+        <pre><code>fun nonMaxSuppression(detections: List): List {
+    val sorted = detections.sortedByDescending { it.confidence }
+    val selected = mutableListOf()
+    
+    while (sorted.isNotEmpty()) {
+        val best = sorted.removeAt(0)
+        selected.add(best)
+        
+        // Yüksek IoU'lu tespitleri kaldır
+        sorted.removeAll { detection ->
+            calculateIoU(best.bbox, detection.bbox) > 0.45
+        }
+    }
+    return selected
+}</code></pre>
+
+        <h3>8.3 Risk Skoru Hesaplama</h3>
+        <pre><code>fun calculateRisk(detection: Detection): Float {
+    val distanceRisk = 1.0 / distance.coerceAtLeast(0.5)
+    val sizeRisk = bbox.width * bbox.height
+    val classRisk = dangerLevels[className] ?: 1.0
+    
+    return distanceRisk * 0.5 + sizeRisk * 0.3 + classRisk * 0.2
+}</code></pre>
+
+        <h2>📈 9. Performans Metrikleri</h2>
+        <table>
+            <tr>
+                <th>Metrik</th>
+                <th>Değer</th>
+            </tr>
+            <tr><td>FPS (Frame Rate)</td><td>~6-10 FPS</td></tr>
+            <tr><td>Inference Süresi</td><td>400-600ms</td></tr>
+            <tr><td>Bellek Kullanımı</td><td>~150-200 MB</td></tr>
+            <tr><td>Pil Tüketimi</td><td>Orta-Yüksek</td></tr>
+            <tr><td>Minimum Android</td><td>API 24 (Android 7.0)</td></tr>
+        </table>
+
+        <h2>🚧 10. Karşılaşılan Zorluklar ve Çözümler</h2>
+        
+        <div class="highlight">
+            <strong>Sorun 1: Model Koordinat Formatı</strong><br>
+            Model normalize koordinatlar (0-1) veriyordu, kod pixel koordinatları bekliyordu.<br>
+            <strong>Çözüm:</strong> Koordinat dönüşümü kaldırıldı.
+        </div>
+        
+        <div class="highlight">
+            <strong>Sorun 2: YUV → RGB Dönüşümü</strong><br>
+            ARCore YUV_420_888 formatında görüntü veriyor.<br>
+            <strong>Çözüm:</strong> Manuel BT.601 dönüşüm algoritması implementasyonu.
+        </div>
+        
+        <div class="highlight">
+            <strong>Sorun 3: TFLite Output Parsing</strong><br>
+            Model çıktısı [1, 18, 8400] formatında, doğru okuma sırası gerekli.<br>
+            <strong>Çözüm:</strong> Array tabanlı output buffer kullanımı.
+        </div>
+
+
+
+       
+
+        <hr style="margin: 30px 0;">
+        <p style="text-align: center; color: #7f8c8d;">
+            <strong>Proje:</strong> Bitirme Projesi - SideGuide<br>
+            <strong>Tarih:</strong> 2024-2025<br>
+            <strong>Platform:</strong> Android (Kotlin)
+        </p>
+    </div>
+</body>
+</html>
+
